@@ -6,6 +6,7 @@ import storeDemo from "@/assets/demos/store.webp";
 import youtubeDemo from "@/assets/demos/youtube.webp";
 import codejudgeShot from "@/assets/codejudge-shot.webp";
 import sentinelShot from "@/assets/sentinel-shot.webp";
+import surplusflowShot from "@/assets/surplusflow-shot.webp";
 
 /* Everything on the professional side comes from this file. Edit here; the UI follows. */
 
@@ -246,6 +247,43 @@ export const projects: Project[] = [
     liveNote: "Free hosting: the first load can take a minute.",
   },
   {
+    slug: "resource-surplus",
+    name: "Resource Surplus",
+    tagline: "SurplusFlow: surplus donations tracked from donor to NGO",
+    period: "Jan 2026 – Dec 2026",
+    context: "SurplusFlow, a two-person project",
+    summary:
+      "Connects donors, NGOs and delivery agents, so surplus food, clothes and essentials can be followed from listing to distribution, with photo proof along the way.",
+    problem:
+      "Once a donation is handed over, donors rarely learn where it went. SurplusFlow records each handover, while keeping donors' identities private and only counting the people helped, never recording them individually.",
+    built: [
+      "Built with a teammate: separate dashboards for donors, NGOs and delivery agents, and money donations through Stripe.",
+      "Contributed a security and privacy pass: closed an endpoint that let anyone mark a donation as paid, and hid donor and NGO identities until consent.",
+      "Made status changes atomic, so two NGOs can't accept the same item and a volunteer can't leave while carrying one.",
+      "Added the unit and API tests, cleared all 13 known package vulnerabilities and rewrote the documentation.",
+    ],
+    metrics: [
+      { value: "3", label: "roles, each with its own dashboard" },
+      { value: "38", label: "automated unit and API tests" },
+      { value: "13 → 0", label: "known package vulnerabilities" },
+    ],
+    stack: ["TypeScript", "React.js", "Express.js", "PostgreSQL", "Drizzle ORM", "Tailwind CSS", "Vite", "Stripe", "Firebase Auth", "Google Cloud Storage", "SQL"],
+    architecture: [
+      { nodes: [{ id: "client", label: "React client", detail: "Donors list items, NGOs accept and distribute them, and delivery agents upload photo proof." }] },
+      { nodes: [{ id: "api", label: "Express API", detail: "Checks the role and input of each request, and makes status changes atomic." }] },
+      {
+        nodes: [
+          { id: "pg", label: "PostgreSQL", detail: "Stores profiles, items, delivery tasks, events, consent requests and payments." },
+          { id: "gcs", label: "Cloud Storage", detail: "Holds the photos. The browser uploads straight to it through short-lived signed links." },
+          { id: "stripe", label: "Stripe", detail: "Takes money donations. Only a signed webhook or a direct check with Stripe marks one as paid." },
+        ],
+      },
+      { nodes: [{ id: "timeline", label: "Donation timeline", detail: "Shows the donor where an item is, when it moved and the photos from each step." }] },
+    ],
+    github: "https://github.com/Sarbananda2/resource_surplus",
+    image: { src: surplusflowShot, alt: "SurplusFlow NGO dashboard with item counts and two donations ready to accept" },
+  },
+  {
     slug: "netsage-ai",
     name: "NetSage AI",
     tagline: "Network troubleshooting with rules and an LLM",
@@ -255,15 +293,16 @@ export const projects: Project[] = [
     problem:
       "Network faults show up as symptoms scattered across devices. Rules alone miss unusual cases, and an LLM alone can sound sure of a wrong answer. NetSage uses each to check the other.",
     built: [
-      "Co-developed an advisor that reads symptoms, device output and configurations.",
-      "A rule engine for the checks that have definite answers, with LLM reasoning for the rest.",
+      "Co-developed with a team: an advisor that reads symptoms, device output and configurations.",
+      "Contributed the first rule engine: deterministic fault checks, and parsers that pull network facts out of device output.",
+      "Contributed the Streamlit operations dashboard and the first case store, with tests for both.",
       "A confidence gate and human review on every diagnosis.",
     ],
     metrics: [
       { value: "2", label: "reasoning layers: rules and LLM" },
       { value: "Every", label: "diagnosis passes a confidence gate" },
     ],
-    stack: ["Python", "LLMs", "Streamlit"],
+    stack: ["Python", "LLMs", "Streamlit", "Supabase", "pytest"],
     architecture: [
       { nodes: [{ id: "in", label: "Symptoms and configs", detail: "Device output and configurations from Cisco Packet Tracer topologies." }] },
       { nodes: [{ id: "ui", label: "Streamlit app", detail: "Collects the evidence and presents the diagnosis." }] },
@@ -511,7 +550,7 @@ export const skillGroups: { name: string; skills: string[] }[] = [
   { name: "Languages", skills: ["Python", "SQL", "Java", "C", "JavaScript", "TypeScript", "PHP"] },
   {
     name: "Backend & Distributed Systems",
-    skills: ["FastAPI", "Flask", "Celery", "RabbitMQ", "Docker", "Redis", "PostgreSQL", "MySQL", "OracleDB", "SQLite", "Supabase"],
+    skills: ["FastAPI", "Flask", "Express.js", "Celery", "RabbitMQ", "Docker", "Redis", "PostgreSQL", "MySQL", "OracleDB", "SQLite", "Supabase"],
   },
   { name: "Frontend", skills: ["React.js", "Next.js", "Tailwind CSS", "Vite", "Streamlit", "Gradio", "HTML5/CSS3"] },
   {

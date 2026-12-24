@@ -225,12 +225,45 @@ function CleanerScene() {
   );
 }
 
+function SurplusScene() {
+  const people = [
+    { label: "Donor", x: 80, color: CYAN },
+    { label: "Agent", x: 240, color: AMBER },
+    { label: "NGO", x: 400, color: GREEN },
+  ];
+  const steps = ["Listed", "Collected", "Delivered", "Distributed"];
+  return (
+    <>
+      <path d="M116 86H204M276 86H364" stroke={DIM} strokeWidth="2" />
+      <path className="s-draw" pathLength="1" d="M116 86H204" fill="none" stroke={CYAN} strokeWidth="2.5" />
+      <path className="s-draw" style={wait(0.8)} pathLength="1" d="M276 86H364" fill="none" stroke={AMBER} strokeWidth="2.5" />
+      {people.map((person) => (
+        <g key={person.label}>
+          <circle cx={person.x} cy="86" r="36" fill={person.color} fillOpacity="0.12" stroke={person.color} />
+          <text x={person.x} y="91" fill={person.color} fontSize="15" textAnchor="middle">{person.label}</text>
+        </g>
+      ))}
+      {steps.map((step, index) => (
+        <g key={step}>
+          <rect x={20 + index * 112} y="180" width="104" height="72" rx="8" fill="none" stroke={DIM} />
+          <g className="s-pop" style={wait(0.4 + index * 0.6)}>
+            <rect x={20 + index * 112} y="180" width="104" height="72" rx="8" fill={GREEN} fillOpacity="0.12" stroke={GREEN} />
+            <path d={`M${64 + index * 112} 204l6 6 11-13`} fill="none" stroke={GREEN} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <text x={72 + index * 112} y="236" fill={GREEN} fontSize="13" textAnchor="middle">{step}</text>
+          </g>
+        </g>
+      ))}
+    </>
+  );
+}
+
 const scenes: Record<string, { label: string; art: ReactNode }> = {
   codejudge: { label: "Illustration: tests in six languages running and receiving verdicts", art: <JudgeScene /> },
   "sentinel-vision": { label: "Illustration: a photo being scanned by three checks, then flagged for review", art: <SentinelScene /> },
   "burn-in-intelligence": { label: "Illustration: one component drifting away from its lot, with a forecast to 168 hours", art: <BurnInScene /> },
   "netsage-ai": { label: "Illustration: a network with a failing link marked as the likely root cause", art: <NetworkScene /> },
   nuclid: { label: "Illustration: a gamma spectrum with a peak identified as caesium-137", art: <SpectrumScene /> },
+  "resource-surplus": { label: "Illustration: a donation passing from donor to delivery agent to NGO, with each step confirmed", art: <SurplusScene /> },
   "drive-cleaner": { label: "Illustration: temp files and caches being cleared while documents are kept", art: <CleanerScene /> },
   "online-banking": { label: "Illustration: a one-time code being entered to sign in", art: <BankingScene /> },
 };
