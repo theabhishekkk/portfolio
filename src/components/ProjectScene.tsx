@@ -4,7 +4,7 @@ import { useInView } from "framer-motion";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 
 /*
- * Looping illustrations for the flagship projects and the banking app, drawn in SVG and animated in CSS (globals.css, "Scenes").
+ * Looping illustrations for the flagship projects and the smaller ones without a screenshot, drawn in SVG and animated in CSS (globals.css, "Scenes").
  * They explain the idea and show no real data. Without animation, each one rests on its finished frame.
  */
 
@@ -197,12 +197,41 @@ function BankingScene() {
   );
 }
 
+function CleanerScene() {
+  const rows = [
+    { label: "Old temp files", result: "Cleared", color: GREEN, width: 150 },
+    { label: "npm cache", result: "Cleared", color: GREEN, width: 112 },
+    { label: "pip cache", result: "Cleared", color: GREEN, width: 84 },
+    { label: "Files in use", result: "Skipped", color: AMBER, width: 60 },
+    { label: "Documents", result: "Kept", color: CYAN, width: 132 },
+  ];
+  return (
+    <>
+      {rows.map((row, index) => {
+        const y = 38 + index * 50;
+        return (
+          <g key={row.label}>
+            <text x="24" y={y + 20} fill={TEXT} fontSize="14">{row.label}</text>
+            <rect x="166" y={y + 10} width="160" height="10" rx="5" fill={DIM} />
+            <rect className="s-grow" style={wait(index * 0.4)} x="166" y={y + 10} width={row.width} height="10" rx="5" fill={row.color} />
+            <g className="s-pop" style={wait(0.8 + index * 0.4)}>
+              <rect x="352" y={y} width="104" height="30" rx="7" fill={row.color} fillOpacity="0.14" stroke={row.color} />
+              <text x="404" y={y + 20} fill={row.color} fontSize="14" textAnchor="middle">{row.result}</text>
+            </g>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 const scenes: Record<string, { label: string; art: ReactNode }> = {
   codejudge: { label: "Illustration: tests in six languages running and receiving verdicts", art: <JudgeScene /> },
   "sentinel-vision": { label: "Illustration: a photo being scanned by three checks, then flagged for review", art: <SentinelScene /> },
   "burn-in-intelligence": { label: "Illustration: one component drifting away from its lot, with a forecast to 168 hours", art: <BurnInScene /> },
   "netsage-ai": { label: "Illustration: a network with a failing link marked as the likely root cause", art: <NetworkScene /> },
   nuclid: { label: "Illustration: a gamma spectrum with a peak identified as caesium-137", art: <SpectrumScene /> },
+  "drive-cleaner": { label: "Illustration: temp files and caches being cleared while documents are kept", art: <CleanerScene /> },
   "online-banking": { label: "Illustration: a one-time code being entered to sign in", art: <BankingScene /> },
 };
 

@@ -129,19 +129,21 @@ export const projects: Project[] = [
     tagline: "Distributed online code evaluation platform",
     period: "Nov 2026 – Present",
     summary:
-      "Runs untrusted submissions in six languages inside isolated Docker sandboxes, with asynchronous queuing and batch evaluation for AI-generated code.",
+      "Runs untrusted submissions in six languages inside isolated Docker sandboxes, and compares code-writing AI models on standard benchmarks.",
     problem:
       "Code written by strangers, or by a language model, can't be trusted on the machine that grades it. CodeJudge keeps execution away from the API and still returns a verdict and resource usage for every test.",
     built: [
       "A FastAPI service that accepts submissions and never executes them. RabbitMQ and Celery hand each one to a worker.",
       "A fresh Docker sandbox per test, with networking off and limits on CPU, memory, processes and filesystem.",
-      "Batch evaluation with live progress, exportable results, and pass@k ranking for comparing models.",
-      "A React and TypeScript frontend, PostgreSQL storage, and CI tests.",
+      "Batch evaluation with live progress and pass@k ranking. HumanEval and MBPP are graded with their own assertions.",
+      "Automatic recovery of work lost in a worker crash, and repeat runs that confirm a timeout before it counts.",
+      "A React and TypeScript frontend with a code editor, 110 problems, and one-command setup for a laptop or a server.",
+      "A co-written research paper on how the grading system itself can distort model scores, with its raw data and scripts in the repository.",
     ],
     metrics: [
       { value: "6", label: "languages judged" },
-      { value: "6", label: "verdict types" },
-      { value: "1", label: "fresh sandbox per test" },
+      { value: "110", label: "problems in the catalogue" },
+      { value: "0 / 820", label: "submissions lost when workers were killed mid-run" },
     ],
     stack: ["FastAPI", "Celery", "RabbitMQ", "Docker", "PostgreSQL", "Redis", "React.js", "Vite", "TypeScript", "Python", "SQL", "GitHub Actions"],
     architecture: [
@@ -316,6 +318,13 @@ export const projects: Project[] = [
 ];
 
 export const secondaryProjects: SecondaryProject[] = [
+  {
+    name: "Drive Cleaner for Fenn",
+    summary: "A plugin that cleans C: or D: in one click. It removes only old temp files and caches that apps rebuild, and its safety rules are tested.",
+    stack: ["Python", "Win32 API", "PowerShell", "pytest"],
+    github: "https://github.com/theabhishekkk/fenn-drive-cleaner",
+    scene: "drive-cleaner",
+  },
   {
     name: "Store Sales Dashboard",
     summary: "31,047 retail order lines, cleaned and explored. By sales value, women account for 64%, ages 30–49 for 50%, and three marketplaces for 80%.",

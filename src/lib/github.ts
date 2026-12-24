@@ -26,19 +26,19 @@ export interface GitHubStats {
 /** Used when GitHub is unreachable or rate-limited. */
 const SNAPSHOT: GitHubStats = {
   source: "snapshot",
-  fetchedAt: "2026-12-24T00:00:00Z",
-  publicRepos: 13,
+  fetchedAt: "2026-12-24T21:00:00Z",
+  publicRepos: 14,
   followers: 5,
   stars: 13,
   languages: [
-    { name: "Python", repos: 6 },
+    { name: "Python", repos: 7 },
     { name: "Jupyter Notebook", repos: 2 },
     { name: "TypeScript", repos: 2 },
   ],
   latest: [
-    { name: "CodeJudge", url: "https://github.com/theabhishekkk/CodeJudge", description: null, language: "Python", stars: 1, pushedAt: "2026-12-24T09:28:17Z" },
-    { name: "SENTINAL-AI-HACKATHON-PROJECT", url: "https://github.com/theabhishekkk/SENTINAL-AI-HACKATHON-PROJECT", description: null, language: "Python", stars: 1, pushedAt: "2026-12-24T06:25:59Z" },
-    { name: "sih-anomaly-detection", url: "https://github.com/theabhishekkk/sih-anomaly-detection", description: null, language: "Python", stars: 2, pushedAt: "2026-12-24T14:43:14Z" },
+    { name: "fenn-drive-cleaner", url: "https://github.com/theabhishekkk/fenn-drive-cleaner", description: null, language: "Python", stars: 0, pushedAt: "2026-12-24T20:17:36Z" },
+    { name: "CodeJudge", url: "https://github.com/theabhishekkk/CodeJudge", description: null, language: "Python", stars: 1, pushedAt: "2026-12-24T19:43:51Z" },
+    { name: "sih-anomaly-detection", url: "https://github.com/theabhishekkk/sih-anomaly-detection", description: null, language: "Python", stars: 2, pushedAt: "2026-12-24T16:49:28Z" },
   ],
   repos: [],
 };

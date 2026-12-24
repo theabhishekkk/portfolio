@@ -160,7 +160,7 @@ export function Projects() {
 
         {more.length > 0 && (
           <>
-            <h3 className="mt-16 text-2xl font-semibold">Live demos and data work</h3>
+            <h3 className="mt-16 text-2xl font-semibold">More projects and live demos</h3>
             <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((project, index) => (
                 <li key={project.name}>
