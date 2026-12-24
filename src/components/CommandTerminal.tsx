@@ -24,7 +24,7 @@ interface Command {
 }
 
 function Palette() {
-  const { setOverlay, setProject, setSkill, copyEmail } = useApp();
+  const { setOverlay, setProject, setSkill, copyEmail, paused, setPaused } = useApp();
   const router = useRouter();
   const ref = useModal<HTMLDivElement>(() => setOverlay(null));
   const list = useRef<HTMLUListElement>(null);
@@ -44,6 +44,7 @@ function Palette() {
       { group: "Do", label: "Copy email address", run: () => void copyEmail() },
       { group: "Do", label: "Open resume", run: visit(profile.links.resume) },
       { group: "Do", label: "Switch to CLI mode (terminal)", run: () => setOverlay("terminal") },
+      { group: "Do", label: paused ? "Play animations" : "Pause animations", run: () => setPaused(!paused) },
       ...projects.map((project) => ({ group: "Project", label: `${project.name}: ${project.tagline}`, run: () => setProject(project.slug) })),
       { group: "Link", label: "GitHub", run: visit(profile.links.github) },
       { group: "Link", label: "LinkedIn", run: visit(profile.links.linkedin) },
@@ -62,7 +63,7 @@ function Palette() {
           },
         })),
     ];
-  }, [copyEmail, router, setOverlay, setProject, setSkill]);
+  }, [copyEmail, paused, router, setOverlay, setPaused, setProject, setSkill]);
 
   const needle = query.trim().toLowerCase();
   const results = commands.filter((command) => (needle ? `${command.group} ${command.label}`.toLowerCase().includes(needle) : !command.searchOnly));

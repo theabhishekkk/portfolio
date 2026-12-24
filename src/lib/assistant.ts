@@ -21,11 +21,11 @@ const topics: Topic[] = [
   {
     keywords: ["why", "hire", "strength", "strengths", "fit", "backend", "good"],
     answer:
-      "Abhishek builds complete systems and tests them. CodeJudge runs untrusted code in six languages inside isolated Docker sandboxes, behind FastAPI, RabbitMQ and Celery. Sentinel Vision combines four detection models in an offline app backed by 83 automated tests. Abhishek also took 1st place in GDG Amity Noida's Cirrhosis Outcomes ML Challenge.",
+      "Abhishek builds complete systems and tests them. CodeJudge runs untrusted code in six languages inside isolated Docker sandboxes, behind FastAPI, RabbitMQ and Celery. Sentinel Vision combines four detection models in an offline app backed by 83 automated tests. Abhishek also won Amity's Smart India Hackathon 2026 internal round and a GDG on Campus machine learning challenge.",
   },
   {
     keywords: ["available", "availability", "location", "locations", "relocate", "where", "based", "open", "role", "roles", "join", "job"],
-    answer: `Open to ${list(profile.roles)} roles in ${list(profile.preferredLocations)}. Currently based in ${profile.location}, and studying for an MCA (2025 – 2027).`,
+    answer: `Open to ${list(profile.roles)} roles in ${list(profile.preferredLocations)}. Based in ${profile.location} and open to relocating, while studying for an MCA (2025 – 2027).`,
   },
   {
     keywords: ["stack", "tech", "technology", "technologies", "skill", "skills", "languages", "tools", "framework"],
@@ -61,7 +61,7 @@ const topics: Topic[] = [
   },
   {
     keywords: ["hobby", "hobbies", "personal", "life", "outside", "fun", "travel", "volunteer", "volunteering"],
-    answer: "Outside work: travel in the hills, volunteering with YSS Foundation, blood donation and MTC training. Switch to Personal at the top of the page for the photos.",
+    answer: "Outside work: travel in the hills, volunteering with YSS Foundation, blood donation MTC training, fitness and gaming. Switch to Personal at the top of the page for the photos.",
   },
   ...projects.map((project) => ({
     keywords: [project.slug, ...project.name.toLowerCase().split(/[^a-z]+/).filter((word) => word.length > 3 && word !== "intelligence")],

@@ -13,6 +13,9 @@ interface AppState {
   setProject: (slug: string | null) => void;
   overlay: Overlay;
   setOverlay: (overlay: Overlay) => void;
+  /** True when the visitor has stopped the looping animations. */
+  paused: boolean;
+  setPaused: (paused: boolean) => void;
   toast: string | null;
   notify: (message: string) => void;
   copyEmail: () => Promise<void>;
@@ -30,6 +33,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [skill, setSkill] = useState<string | null>(null);
   const [project, setProject] = useState<string | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
+  const [paused, setPaused] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -60,8 +64,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ skill, setSkill, project, setProject, overlay, setOverlay, toast, notify, copyEmail }),
-    [skill, project, overlay, toast, notify, copyEmail],
+    () => ({ skill, setSkill, project, setProject, overlay, setOverlay, paused, setPaused, toast, notify, copyEmail }),
+    [skill, project, overlay, paused, toast, notify, copyEmail],
   );
 
   return (

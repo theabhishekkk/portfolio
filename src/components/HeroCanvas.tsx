@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useApp } from "@/components/AppProvider";
 
 interface Point {
   x: number;
@@ -16,13 +17,14 @@ const REACH = 170;
 /** A mesh of points that bends away from the cursor. It stops drawing when off screen. */
 export function HeroCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const { paused } = useApp();
 
   useEffect(() => {
     const canvas = ref.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: -9999, y: -9999 };
     let points: Point[] = [];
     let columns = 0;
@@ -152,7 +154,7 @@ export function HeroCanvas() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, []);
+  }, [paused]);
 
   return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full [mask-image:linear-gradient(#000_55%,transparent)]" />;
 }

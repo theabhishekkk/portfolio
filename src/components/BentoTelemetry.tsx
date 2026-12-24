@@ -1,13 +1,14 @@
 import { ArrowUpRight, FlaskConical, Star, Trophy } from "lucide-react";
 import { CertificateButton } from "@/components/Certificates";
+import { ActivityMap, TopicBars } from "@/components/Activity";
 import { CountUp } from "@/components/motion";
 import { GitHubIcon, Reveal, SpotlightCard } from "@/components/ui";
 import { achievements, problemsSolved, profile, research } from "@/data/portfolio";
-import type { GitHubStats } from "@/lib/github";
+import type { Contributions, GitHubStats } from "@/lib/github";
 
 const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
-export function BentoTelemetry({ github }: { github: GitHubStats }) {
+export function BentoTelemetry({ github, contributions }: { github: GitHubStats; contributions: Contributions | null }) {
   const win = achievements[0]!;
   const total = github.languages.reduce((sum, language) => sum + language.repos, 0) || 1;
 
@@ -98,6 +99,20 @@ export function BentoTelemetry({ github }: { github: GitHubStats }) {
               </li>
             ))}
           </ul>
+        </SpotlightCard>
+
+        {contributions && (
+          <SpotlightCard className="flex min-w-0 flex-col p-6 md:col-span-4">
+            <h3 className="text-lg font-semibold">
+              <CountUp value={contributions.total} /> GitHub contributions in the past year
+            </h3>
+            <ActivityMap levels={contributions.levels} />
+          </SpotlightCard>
+        )}
+
+        <SpotlightCard className={`p-6 ${contributions ? "md:col-span-2" : "md:col-span-6"}`}>
+          <h3 className="text-lg font-semibold">Practice by topic</h3>
+          <TopicBars />
         </SpotlightCard>
 
         <SpotlightCard className="grid gap-5 p-6 md:col-span-6 md:grid-cols-[auto_1fr_auto] md:items-center">

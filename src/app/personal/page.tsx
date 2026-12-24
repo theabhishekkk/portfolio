@@ -30,7 +30,7 @@ export default function PersonalPage() {
           <div className="rise max-w-xl rounded-2xl bg-panel p-6 shadow-xl shadow-black/10 sm:p-9">
             <h1 className="text-4xl font-semibold leading-[1.02] sm:text-6xl">Off the clock</h1>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              Hills, Holi colours, a few ropes and a lot of good people. This is the part of my life that doesn&apos;t fit on a resume.
+              Hills, Holi colours, fitness, gaming, a few ropes and a lot of good people. This is the part of my life that doesn&apos;t fit on a resume.
             </p>
             <nav aria-label="Chapters" className="mt-6 flex flex-wrap gap-2">
               {chapters.map((chapter) => (

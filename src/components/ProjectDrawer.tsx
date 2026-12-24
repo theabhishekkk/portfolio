@@ -5,6 +5,7 @@ import { ExternalLink, X } from "lucide-react";
 import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
 import { ArchitectureFlow } from "@/components/ArchitectureFlow";
+import { ProjectScene } from "@/components/ProjectScene";
 import { GitHubIcon } from "@/components/ui";
 import { projects, type Project } from "@/data/portfolio";
 import { useModal } from "@/lib/useModal";
@@ -40,6 +41,7 @@ function Panel({ project, onClose }: { project: Project; onClose: () => void }) 
         </header>
 
         <div className="flex-1 space-y-9 overflow-y-auto overscroll-contain px-5 py-7 sm:px-7">
+          <ProjectScene slug={project.slug} />
           <section>
             <h3 className="text-lg font-semibold">The problem</h3>
             <p className="mt-2 leading-relaxed text-muted">{project.problem}</p>
@@ -83,7 +85,7 @@ function Panel({ project, onClose }: { project: Project; onClose: () => void }) 
         </div>
 
         {(project.github || project.live) && (
-          <footer className="flex flex-wrap gap-3 border-t border-line px-5 py-4 sm:px-7">
+          <footer className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-4 sm:px-7">
             {project.live && (
               <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">
                 <ExternalLink size={16} aria-hidden="true" /> Live demo
@@ -94,6 +96,7 @@ function Panel({ project, onClose }: { project: Project; onClose: () => void }) 
                 <GitHubIcon size={16} /> Source code
               </a>
             )}
+            {project.liveNote && <p className="text-sm text-muted">{project.liveNote}</p>}
           </footer>
         )}
       </motion.div>

@@ -13,10 +13,10 @@ const ProjectDrawer = dynamic(() => import("@/components/ProjectDrawer").then((m
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const personal = usePathname().startsWith("/personal");
-  const { toast } = useApp();
+  const { toast, paused } = useApp();
 
   return (
-    <div data-life={personal ? "personal" : "professional"}>
+    <div data-life={personal ? "personal" : "professional"} data-paused={paused || undefined}>
       <a href="#main" className="btn btn-primary fixed left-3 top-3 z-[100] -translate-y-20 focus:translate-y-0">
         Skip to content
       </a>

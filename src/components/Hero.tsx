@@ -1,6 +1,7 @@
 import { ArrowDown, FileText, MapPin } from "lucide-react";
 import Image from "next/image";
 import portrait from "@/assets/photos/portrait.webp";
+import { HeroTicker, MotionToggle } from "@/components/HeroTicker";
 import { HeroCanvas } from "@/components/HeroCanvas";
 import { Tilt } from "@/components/motion";
 import { GitHubIcon, LinkedInIcon, MagneticLink } from "@/components/ui";
@@ -25,6 +26,7 @@ export function Hero() {
             ))}
           </h1>
           <p className="mt-5 font-display text-xl text-accent sm:text-2xl">{profile.headline}</p>
+          <HeroTicker />
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{profile.subheadline}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <MagneticLink href="#projects" className="btn btn-primary">
@@ -40,6 +42,7 @@ export function Hero() {
               <LinkedInIcon />
             </a>
           </div>
+          <MotionToggle className="mt-5" />
         </div>
 
         <Tilt className="rise mx-auto w-full max-w-sm [animation-delay:120ms] md:max-w-none">
@@ -48,7 +51,7 @@ export function Hero() {
             <Image src={portrait} alt="Portrait of Abhishek Ranjan" priority sizes="(min-width: 768px) 40vw, 384px" className="aspect-[1.05] w-full object-cover object-top mix-blend-multiply" />
           </div>
           <figcaption className="flex items-center gap-2 px-4 py-3 text-sm text-muted">
-            <MapPin size={15} aria-hidden="true" className="text-accent" /> {profile.location}
+            <MapPin size={15} aria-hidden="true" className="text-accent" /> {profile.relocation}
           </figcaption>
         </figure>
         </Tilt>

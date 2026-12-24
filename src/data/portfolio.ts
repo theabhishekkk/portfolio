@@ -1,4 +1,9 @@
 import type { StaticImageData } from "next/image";
+import clockDemo from "@/assets/demos/clock.webp";
+import diwaliDemo from "@/assets/demos/diwali.webp";
+import stockDemo from "@/assets/demos/stock.webp";
+import storeDemo from "@/assets/demos/store.webp";
+import youtubeDemo from "@/assets/demos/youtube.webp";
 import codejudgeShot from "@/assets/codejudge-shot.webp";
 import sentinelShot from "@/assets/sentinel-shot.webp";
 
@@ -29,6 +34,8 @@ export interface Project {
   architecture: ArchitectureStage[];
   github?: string;
   live?: string;
+  /** Shown beside the live link, for example when a free host is slow to wake. */
+  liveNote?: string;
   image?: { src: StaticImageData; alt: string };
 }
 
@@ -38,6 +45,10 @@ export interface SecondaryProject {
   stack: string[];
   github?: string;
   live?: string;
+  /** Full-page capture of the live demo. It scrolls when the card is hovered. */
+  image?: StaticImageData;
+  /** Key of an illustration in ProjectScene, for projects without a screenshot. */
+  scene?: string;
 }
 
 export interface Experience {
@@ -62,6 +73,14 @@ export const profile = {
   subheadline:
     "Architecting distributed backend engines, production computer vision & LLM pipelines, and data-driven platforms.",
   location: "Noida, India",
+  relocation: "Open to relocate",
+  building: [
+    "sandboxed code judges",
+    "photo-evidence screening",
+    "drift forecasts for space hardware",
+    "network troubleshooting advisors",
+    "dashboards that answer questions",
+  ],
   roles: ["Software Development Engineer (SDE)", "AI/ML Backend Engineer", "Data Analyst"],
   preferredLocations: ["Bengaluru", "Noida", "Delhi", "Pune"],
   email: "abhirajabhishekranjan@gmail.com",
@@ -80,6 +99,20 @@ export const research = {
   period: "Dec 2026 – May 2027",
   context: "NTCC Major Project, AIIT, Amity University Noida",
   summary: "Designing scalable sandboxed execution and automated benchmarking pipelines for Code LLMs.",
+};
+
+/** From codolio.com/profile/the.abhishekranjan, read on 24 December 2026. */
+export const codingStats = {
+  activeDays: 63,
+  longestStreak: 8,
+  topics: [
+    { name: "Arrays", solved: 49 },
+    { name: "Algorithms", solved: 24 },
+    { name: "Sorting", solved: 22 },
+    { name: "Database", solved: 17 },
+    { name: "Hash maps and sets", solved: 12 },
+    { name: "Two pointers", solved: 11 },
+  ],
 };
 
 export const problemsSolved = { count: 150, platforms: ["LeetCode", "GeeksforGeeks", "HackerRank", "DataLemur"] };
@@ -171,42 +204,44 @@ export const projects: Project[] = [
     name: "Burn-in Intelligence",
     tagline: "Anomaly detection for space electronics",
     period: "Sept 2026 – Oct 2026",
-    context: "Smart India Hackathon, ISRO PS 26170",
+    context: "Smart India Hackathon 2026, ISRO PS 26170",
     summary:
-      "Flags spacecraft components that drift away from their lot during burn-in, and forecasts the final reading from the first day of data.",
+      "Finds components that drift towards failure while still passing every fixed limit, and forecasts the final burn-in reading from the first day of data.",
     problem:
-      "A component can pass every fixed limit in burn-in testing and still be drifting towards failure. Static thresholds miss that, and in space hardware nobody can swap the part later.",
+      "Spacecraft parts are stressed for 168 hours before use. A part can pass every datasheet limit and still move steadily away from its neighbours. Fixed limits miss it, and nobody can replace the part in orbit.",
     built: [
-      "Robust z-scores (median and MAD) that compare each device with its own reference lot instead of a datasheet limit.",
+      "Robust z-scores (median and MAD) that compare each device with known-good parts from its own lot.",
       "A directional quantile model that forecasts the 168-hour reading from only the 0-hour and 24-hour readings.",
-      "Shapley-value contributions for each flag, with a plain-language briefing from a local LLM through Ollama.",
+      "An exact Shapley-value breakdown for each flag, with plain-language briefings from a local LLM through Ollama.",
+      "A review queue where every engineer decision is saved with a name, reason and evidence.",
     ],
     metrics: [
       { value: "0h + 24h", label: "readings needed" },
       { value: "168h", label: "forecast horizon" },
-      { value: "Per flag", label: "feature-level explanation" },
+      { value: "9×", label: "heavier penalty for predicting too little drift" },
     ],
-    stack: ["Python", "PyTorch", "Scikit-learn", "FastAPI", "Next.js", "PostgreSQL", "Supabase", "LLMs", "Time-Series Forecasting", "SQL"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Supabase", "Docker", "Ollama", "LLMs", "JavaScript", "SQLite", "SQL", "Time-Series Forecasting", "GitHub Actions", "pytest"],
     architecture: [
       { nodes: [{ id: "lots", label: "Reference and production lots", detail: "CSV readings from known-good devices, then from the lot being screened." }] },
-      { nodes: [{ id: "next", label: "Next.js dashboard", detail: "Upload lots, work through the priority queue, and approve or override each flag." }] },
-      { nodes: [{ id: "fast", label: "FastAPI service", detail: "Runs calibration, scoring and forecasting." }] },
+      { nodes: [{ id: "cal", label: "Calibration", detail: "Learns the median and MAD of the known-good devices. A few odd parts can't distort them." }] },
       {
         nodes: [
-          { id: "z", label: "Robust z-score", detail: "Median and MAD give a baseline that a few bad parts can't distort." },
-          { id: "q", label: "Drift forecast", detail: "Under-predicting drift is penalised more heavily than over-predicting it." },
+          { id: "z", label: "Robust score", detail: "Combines a robust z-score for each reading into one distance. Devices at 3.5 or more are flagged." },
+          { id: "q", label: "Drift forecast", detail: "Quantile regression at the 90th percentile. Drift faster than the lot's safe rate is also flagged." },
         ],
       },
-      { nodes: [{ id: "shap", label: "SHAP and local LLM", detail: "Shows which readings drove a flag, then explains it in plain language." }] },
-      { nodes: [{ id: "db", label: "PostgreSQL / Supabase", detail: "Keeps a traceable record of every engineer decision." }] },
+      { nodes: [{ id: "shap", label: "Evidence for each flag", detail: "Exact Shapley values show which reading caused the flag. A local LLM explains it in plain language." }] },
+      { nodes: [{ id: "queue", label: "Review queue", detail: "The riskiest devices come first. An engineer approves the rejection or overrides it." }] },
+      { nodes: [{ id: "db", label: "PostgreSQL / Supabase", detail: "Keeps a traceable record of every decision." }] },
     ],
     github: "https://github.com/theabhishekkk/sih-anomaly-detection",
     live: "https://sih-anomaly-detection.onrender.com",
+    liveNote: "Free hosting: the first load can take a minute.",
   },
   {
     slug: "netsage-ai",
     name: "NetSage AI",
-    tagline: "Hybrid LLM network troubleshooting assistant",
+    tagline: "Network troubleshooting with rules and an LLM",
     period: "Aug 2026 – Sept 2026",
     summary:
       "Finds likely root causes in Cisco-style networks by pairing a deterministic rule engine with LLM reasoning.",
@@ -249,13 +284,14 @@ export const projects: Project[] = [
       "Savitzky-Golay smoothing and SNIP background subtraction to separate real peaks from the continuum.",
       "Peak detection, fitting and calibration through to radionuclide identification.",
       "Everything runs in the browser, with nothing to install and no data uploaded.",
+      "Built in a team, and still in development: the results are not validated yet.",
     ],
     metrics: [
-      { value: "35%", label: "faster classification throughput" },
-      { value: "9", label: "visible pipeline stages" },
+      { value: "Every step", label: "shown for a reviewer to check" },
+      { value: "0", label: "installs needed" },
       { value: "0", label: "data sent off the machine" },
     ],
-    stack: ["TypeScript", "Vite", "Python", "Signal Processing", "Machine Learning", "Vercel"],
+    stack: ["TypeScript", "Vite", "Signal Processing", "Vercel"],
     architecture: [
       { nodes: [{ id: "load", label: "Load spectrum", detail: "Reads the raw counts from a scintillation detector." }] },
       { nodes: [{ id: "cond", label: "Condition", detail: "SNIP estimates the background and Savitzky-Golay smooths the signal for detection only." }] },
@@ -266,7 +302,7 @@ export const projects: Project[] = [
         ],
       },
       { nodes: [{ id: "cal", label: "Calibrate", detail: "Maps detector channels to energy." }] },
-      { nodes: [{ id: "ident", label: "Identify and quantify", detail: "Matches peak energies against a gamma-line library." }] },
+      { nodes: [{ id: "ident", label: "Identify", detail: "Matches peak energies against a gamma-line library." }] },
       { nodes: [{ id: "report", label: "Report", detail: "Shows every step so a reviewer can check the result." }] },
     ],
     github: "https://github.com/theabhishekkk/nuclidAINST",
@@ -276,30 +312,50 @@ export const projects: Project[] = [
 
 export const secondaryProjects: SecondaryProject[] = [
   {
-    name: "Store Interactive Performance Dashboard",
-    summary: "Cleaned retail sales data and found the main customer drivers: women (64%), ages 30–49 (50%), and three marketplaces (80%).",
-    stack: ["Power BI", "Tableau", "SQL", "Advanced Excel"],
+    name: "Store Sales Dashboard",
+    summary: "31,047 retail orders, cleaned and explored. Women placed 64% of them, ages 30–49 placed 50%, and three marketplaces brought in 80%.",
+    stack: ["Advanced Excel", "Python", "Pandas", "JavaScript"],
     github: "https://github.com/theabhishekkk/Store-Interactive-Dashboard",
     live: "https://theabhishekkk.github.io/Store-Interactive-Dashboard/",
+    image: storeDemo,
   },
   {
     name: "Diwali Sales Analysis",
-    summary: "Exploratory analysis of festival sales by age, state, occupation and product category.",
-    stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+    summary: "Who buys what at Diwali: 11,231 festival purchases by age, state, occupation and category, in a notebook and a dashboard.",
+    stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "JavaScript"],
     github: "https://github.com/theabhishekkk/Diwali-Sales-Analysis",
     live: "https://theabhishekkk.github.io/Diwali-Sales-Analysis/",
+    image: diwaliDemo,
   },
   {
     name: "Stock Price Prediction",
-    summary: "Forecasts 30 trading days ahead, then tests the model against a simple baseline. Exports for Power BI or Tableau.",
-    stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "Feature Engineering"],
+    summary: "A 30-day forecast that tests itself. It doesn't beat the simple “no change” guess, and the report says so.",
+    stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "Time-Series Forecasting"],
     github: "https://github.com/theabhishekkk/Stock-Price-Prediction",
     live: "https://theabhishekkk.github.io/Stock-Price-Prediction/",
+    image: stockDemo,
+  },
+  {
+    name: "YouTube View Forecaster",
+    summary: "Load your own daily views in the browser and compare four forecasting methods on your own history.",
+    stack: ["Python", "JavaScript", "Advanced Excel", "Time-Series Forecasting"],
+    github: "https://github.com/theabhishekkk/Youtube-View-Count-Prediction",
+    live: "https://theabhishekkk.github.io/Youtube-View-Count-Prediction/",
+    image: youtubeDemo,
+  },
+  {
+    name: "Digital Clock",
+    summary: "A clock for the desktop and the web, with themes, full screen and world times.",
+    stack: ["Python", "JavaScript", "HTML5/CSS3"],
+    github: "https://github.com/theabhishekkk/Digital-Clock",
+    live: "https://theabhishekkk.github.io/Digital-Clock/",
+    image: clockDemo,
   },
   {
     name: "Online Banking System with MFA",
     summary: "Banking web app with multi-factor authentication.",
     stack: ["Java", "Tailwind CSS"],
+    scene: "online-banking",
   },
 ];
 
@@ -309,10 +365,10 @@ export const experience: Experience[] = [
     organisation: "Amity Institute of Nuclear Science and Technology (AINST)",
     period: "May 2026 – July 2026",
     points: [
-      "Engineered NUCLID, an automated gamma-ray spectroscopy and AI radioisotope identification pipeline.",
-      "Implemented Savitzky-Golay smoothing and SNIP background subtraction, achieving 35% faster classification throughput.",
+      "Worked in a team to develop NUCLID, a browser-based gamma-spectroscopy app in TypeScript.",
+      "Took raw detector spectra through smoothing, background subtraction, peak fitting and calibration to radionuclide identification, with all data kept on the user's machine.",
     ],
-    stack: ["Python", "TypeScript", "Vite", "Signal Processing", "Machine Learning"],
+    stack: ["TypeScript", "Vite", "Signal Processing"],
   },
   {
     role: "AI Virtual Intern",
@@ -333,10 +389,10 @@ export const experience: Experience[] = [
     organisation: "Cranes Varsity",
     period: "March 2024 – April 2024",
     points: [
-      "Programmed embedded IoT microcontrollers, optimizing signal processing for 20% lower latency.",
-      "Built a live cardiac telemetry Heart Monitoring System for real-time biometric tracking.",
+      "Programmed embedded IoT microcontrollers and optimized firmware communication protocols to reduce latency.",
+      "Engineered a real-time heart monitoring system that streams encrypted biometric data to the cloud.",
     ],
-    stack: ["C", "Signal Processing"],
+    stack: ["C"],
   },
 ];
 
@@ -357,13 +413,6 @@ export const education = [
 
 export const achievements: (Certificate & { detail: string })[] = [
   {
-    title: "1st place, Cirrhosis Outcomes ML Challenge",
-    issuer: "GDG on Campus, Amity University Noida",
-    year: "2025",
-    detail: "Won with an ensemble of XGBoost, LightGBM and CatBoost predicting clinical outcomes.",
-    image: "gdg-ml-first",
-  },
-  {
     title: "Winner, SIH Internal Hackathon",
     issuer: "Amity School of Engineering and Technology",
     year: "2026",
@@ -371,10 +420,17 @@ export const achievements: (Certificate & { detail: string })[] = [
     image: "sih-internal",
   },
   {
+    title: "1st place, Cirrhosis Outcomes ML Challenge",
+    issuer: "GDG on Campus, Amity University Noida",
+    year: "2025",
+    detail: "Won with an ensemble of XGBoost, LightGBM and CatBoost predicting clinical outcomes.",
+    image: "gdg-ml-first",
+  },
+  {
     title: "Surakshit Bharat Innovation Challenge",
     issuer: "BPR&D, Ministry of Home Affairs",
     year: "Dec 2026",
-    detail: "Built Sentinel Vision with a five-member team in a 36-hour hackathon.",
+    detail: "Built Sentinel Vision with a five-member team in a 36-hour hackathon, 22–23 December.",
   },
   {
     title: "CaseCrux Case Study Challenge",
@@ -448,7 +504,7 @@ export const skillGroups: { name: string; skills: string[] }[] = [
     name: "AI/ML & Vision",
     skills: [
       "PyTorch", "OpenCV", "ONNX Runtime", "Transformers", "SwinV2", "Vision Transformers (ViT)", "SigLIP2", "LLMs", "Azure AI Agents",
-      "Scikit-learn", "TensorFlow", "Machine Learning", "Signal Processing", "Time-Series Forecasting", "Feature Engineering",
+      "Scikit-learn", "XGBoost", "LightGBM", "CatBoost", "Ollama", "TensorFlow", "Machine Learning", "Signal Processing", "Time-Series Forecasting", "Feature Engineering",
     ],
   },
   { name: "Data & BI", skills: ["Power BI", "Tableau", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Advanced Excel"] },
