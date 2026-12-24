@@ -1,5 +1,13 @@
 # Abhishek Ranjan: portfolio
 
+**[Visit the live site](https://portfolio-theta-six-31.vercel.app)**
+
+![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+
+![Home page of the portfolio](docs/preview.png)
+
 A Next.js 15 site with two sides: **Professional** (`/`) and **Personal** (`/personal`).
 
 ## Run it
@@ -55,3 +63,7 @@ All optional. Copy `.env.example` to `.env.local`, or add them in Vercel.
 3. For a custom domain, open the project's **Settings > Domains**, add the domain and create the DNS records Vercel shows. Then set `NEXT_PUBLIC_SITE_URL` to `https://your-domain` and redeploy.
 
 Every later push to `main` updates the site.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The photos, videos, certificates and personal text are not. Please replace them with your own if you reuse the site.

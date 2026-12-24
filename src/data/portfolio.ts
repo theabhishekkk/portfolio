@@ -37,6 +37,7 @@ export interface SecondaryProject {
   summary: string;
   stack: string[];
   github?: string;
+  live?: string;
 }
 
 export interface Experience {
@@ -276,21 +277,24 @@ export const projects: Project[] = [
 export const secondaryProjects: SecondaryProject[] = [
   {
     name: "Store Interactive Performance Dashboard",
-    summary: "Cleaned retail sales data and found the main customer drivers: women (~65%), ages 30–49, and three marketplaces (~80%).",
+    summary: "Cleaned retail sales data and found the main customer drivers: women (64%), ages 30–49 (50%), and three marketplaces (80%).",
     stack: ["Power BI", "Tableau", "SQL", "Advanced Excel"],
     github: "https://github.com/theabhishekkk/Store-Interactive-Dashboard",
+    live: "https://theabhishekkk.github.io/Store-Interactive-Dashboard/",
   },
   {
     name: "Diwali Sales Analysis",
     summary: "Exploratory analysis of festival sales by age, state, occupation and product category.",
     stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
     github: "https://github.com/theabhishekkk/Diwali-Sales-Analysis",
+    live: "https://theabhishekkk.github.io/Diwali-Sales-Analysis/",
   },
   {
     name: "Stock Price Prediction",
-    summary: "Pulls market data, engineers features, forecasts 30 days ahead and exports for Power BI or Tableau.",
+    summary: "Forecasts 30 trading days ahead, then tests the model against a simple baseline. Exports for Power BI or Tableau.",
     stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "Feature Engineering"],
     github: "https://github.com/theabhishekkk/Stock-Price-Prediction",
+    live: "https://theabhishekkk.github.io/Stock-Price-Prediction/",
   },
   {
     name: "Online Banking System with MFA",

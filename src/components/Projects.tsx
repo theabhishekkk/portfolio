@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, ExternalLink, X } from "lucide-react";
 import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
 import { SectionTitle } from "@/components/motion";
@@ -102,13 +102,20 @@ export function Projects() {
                     <p className="mt-1 text-sm leading-relaxed text-muted">{project.summary}</p>
                   </div>
                   <Stack items={project.stack} active={skill} />
-                  {project.github ? (
-                    <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`} className="flex min-h-9 items-center gap-2 text-sm text-muted hover:text-accent">
-                      <GitHubIcon size={16} /> Code
-                    </a>
-                  ) : (
-                    <span className="hidden w-[3.7rem] md:block" />
-                  )}
+                  <div className="flex gap-5">
+                    {project.live && (
+                      <a href={project.live} target="_blank" rel="noreferrer" aria-label={`${project.name} live demo`} className="flex min-h-9 items-center gap-2 text-sm text-muted hover:text-accent">
+                        <ExternalLink size={16} /> Live
+                      </a>
+                    )}
+                    {project.github ? (
+                      <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`} className="flex min-h-9 items-center gap-2 text-sm text-muted hover:text-accent">
+                        <GitHubIcon size={16} /> Code
+                      </a>
+                    ) : (
+                      <span className="hidden w-[3.7rem] md:block" />
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
