@@ -101,8 +101,9 @@ export const research = {
   summary: "Designing scalable sandboxed execution and automated benchmarking pipelines for Code LLMs.",
 };
 
-/** From codolio.com/profile/the.abhishekranjan, read on 24 December 2026. */
+/** Copied by hand from the Codolio profile. Change syncedOn whenever you update these numbers: the site shows it. */
 export const codingStats = {
+  syncedOn: "2026-12-24",
   activeDays: 63,
   longestStreak: 8,
   topics: [

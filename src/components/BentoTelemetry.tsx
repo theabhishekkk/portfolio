@@ -3,7 +3,7 @@ import { CertificateButton } from "@/components/Certificates";
 import { ActivityMap, TopicBars } from "@/components/Activity";
 import { CountUp } from "@/components/motion";
 import { GitHubIcon, Reveal, SpotlightCard } from "@/components/ui";
-import { achievements, problemsSolved, profile, research } from "@/data/portfolio";
+import { achievements, codingStats, problemsSolved, profile, research } from "@/data/portfolio";
 import type { Contributions, GitHubStats } from "@/lib/github";
 
 const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
@@ -107,12 +107,20 @@ export function BentoTelemetry({ github, contributions }: { github: GitHubStats;
               <CountUp value={contributions.total} /> GitHub contributions in the past year
             </h3>
             <ActivityMap levels={contributions.levels} />
+            <p className="mt-5 font-mono text-xs text-muted">Live from GitHub, refreshed hourly</p>
           </SpotlightCard>
         )}
 
         <SpotlightCard className={`p-6 ${contributions ? "md:col-span-2" : "md:col-span-6"}`}>
           <h3 className="text-lg font-semibold">Practice by topic</h3>
           <TopicBars />
+          <p className="mt-3 font-mono text-xs text-muted">
+            Last synced from{" "}
+            <a href={profile.links.codolio} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-accent">
+              Codolio
+            </a>{" "}
+            on <time dateTime={codingStats.syncedOn}>{day.format(new Date(codingStats.syncedOn))}</time>
+          </p>
         </SpotlightCard>
 
         <SpotlightCard className="grid gap-5 p-6 md:col-span-6 md:grid-cols-[auto_1fr_auto] md:items-center">
