@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+.vercel
+.DS_Store
+
+# Private source material. The site uses cleaned copies in src/assets and public.
+# These originals contain enrolment numbers, a phone number and GPS data: keep them out of Git.
+/Photos/
+/INTERNSHIPS/
+/Certificate Courses/
+/*.pdf

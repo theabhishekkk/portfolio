@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050507;
+  --panel: #0b0d12;
+  --raised: #12151c;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --ink: #f1f4f9;
+  --muted: #a3adbd;
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.1);
+  --on-accent: #04161a;
+  --indigo: #94a3f8;
+  color-scheme: dark;
+}
+
+/* The personal side runs in daylight. The accent is Holi gulal. */
+html:has([data-life="personal"]) {
+  --bg: #eff4f3;
+  --panel: #ffffff;
+  --raised: #e2eae8;
+  --line: rgba(16, 38, 33, 0.14);
+  --line-strong: rgba(16, 38, 33, 0.34);
+  --ink: #10261f;
+  --muted: #4a5f58;
+  --accent: #b8135a;
+  --accent-soft: rgba(184, 19, 90, 0.09);
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-indigo: var(--indigo);
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color 0.4s;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.02em; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+
+@layer components {
+  .shell { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .section { padding-block: 4.5rem; }
+  .section-title { font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.1; font-weight: 600; }
+
+  .card { position: relative; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; }
+
+  /* Border highlight that follows the cursor. SpotlightCard sets --mx and --my. */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotlight:hover::before { opacity: 0.75; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0 1.15rem; border-radius: 9px;
+    font-size: 0.925rem; font-weight: 500; white-space: nowrap;
+    border: 1px solid var(--line-strong); transition: background-color 0.2s, border-color 0.2s;
+  }
+  .btn:hover { background: var(--raised); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 85%, white); }
+
+  .tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.5rem; white-space: nowrap; }
+  .tag-hit { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+  .field { width: 100%; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 9px; padding: 0.7rem 0.85rem; font-size: 1rem; color: var(--ink); }
+  .field::placeholder { color: var(--muted); }
+  .field[aria-invalid="true"] { border-color: #fb7185; }
+
+  /* Rows that keep every photo's own shape: width grows in step with its aspect ratio. */
+  .photo-rows { --row: 150px; --row-max: 300px; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .photo-rows > * { flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row)); max-width: calc(var(--ratio) * var(--row-max)); }
+  @media (min-width: 768px) { .photo-rows { --row: 270px; --row-max: 430px; gap: 0.9rem; } }
+}
+
+.flow-line { position: relative; width: 1px; height: 2rem; margin-inline: auto; background: var(--line-strong); }
+.flow-line::after {
+  content: ""; position: absolute; left: -2px; top: 0; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); animation: packet 2s linear infinite;
+}
+@keyframes packet { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(1.7rem); opacity: 0; } }
+
+.hero-letter { display: inline-block; animation: letter 0.8s cubic-bezier(0.2, 0.9, 0.2, 1.1) backwards; transition: transform 0.25s, color 0.25s; }
+.hero-letter:hover { transform: translateY(-0.08em); color: var(--accent); }
+@keyframes letter { from { opacity: 0; transform: translateY(0.7em) rotate(9deg); } }
+.band-outline { color: transparent; -webkit-text-stroke: 1px var(--line-strong); }
+.judge-box { animation: shake 0.5s ease-in-out infinite; }
+@keyframes shake { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
