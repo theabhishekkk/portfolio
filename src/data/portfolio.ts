@@ -71,7 +71,7 @@ export const profile = {
   name: "Abhishek Ranjan",
   headline: "Software Engineer & AI Systems Builder",
   subheadline:
-    "Architecting distributed backend engines, production computer vision & LLM pipelines, and data-driven platforms.",
+    "Architecting distributed backend engines, computer vision & LLM pipelines, and data-driven platforms.",
   location: "Noida, India",
   relocation: "Open to relocate",
   building: [
@@ -314,7 +314,7 @@ export const projects: Project[] = [
 export const secondaryProjects: SecondaryProject[] = [
   {
     name: "Store Sales Dashboard",
-    summary: "31,047 retail orders, cleaned and explored. Women placed 64% of them, ages 30–49 placed 50%, and three marketplaces brought in 80%.",
+    summary: "31,047 retail order lines, cleaned and explored. By sales value, women account for 64%, ages 30–49 for 50%, and three marketplaces for 80%.",
     stack: ["Advanced Excel", "Python", "Pandas", "JavaScript"],
     github: "https://github.com/theabhishekkk/Store-Interactive-Dashboard",
     live: "https://theabhishekkk.github.io/Store-Interactive-Dashboard/",
