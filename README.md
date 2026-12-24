@@ -55,7 +55,7 @@ All optional. Copy `.env.example` to `.env.local`, or add them in Vercel.
 
 | Variable | What it does |
 |---|---|
-| `NEXT_PUBLIC_WEB3FORMS_KEY` | Delivers contact form messages to your inbox. Without it, the form opens the visitor's email app. |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Replaces the contact form key (`contactKey` in `src/data/portfolio.ts`). If you reuse this site, get your own free key at [web3forms.com](https://web3forms.com), or messages will go to Abhishek. |
 | `NEXT_PUBLIC_SITE_URL` | Your custom domain, for SEO tags and the sitemap. |
 | `GITHUB_TOKEN` | Raises the GitHub API limit. |
 | `NEXT_PUBLIC_ASSISTANT_ENDPOINT` | Connects the assistant to your own LLM endpoint. |

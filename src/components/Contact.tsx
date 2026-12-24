@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowUpRight, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useApp } from "@/components/AppProvider";
 import { SectionTitle } from "@/components/motion";
 import { profile } from "@/data/portfolio";
 
-const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || profile.contactKey;
 
 type Field = "name" | "email" | "message";
 
@@ -19,12 +19,16 @@ function validate(values: Record<Field, string>) {
 }
 
 export function Contact() {
-  const { copyEmail, notify } = useApp();
+  const { copyEmail } = useApp();
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
-  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  /** The same message as an email link, offered when sending fails. */
+  const [backup, setBackup] = useState("");
+  const sending = status === "sending";
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (sending) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const read = (field: string) => String(data.get(field) ?? "").trim();
@@ -35,26 +39,21 @@ export function Contact() {
     if (first) return form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
 
     const subject = `Portfolio message from ${values.name}`;
-    if (!KEY) {
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${values.message}\n\n${values.name}\n${values.email}`)}`;
-      return notify("Opening your email app");
-    }
-
-    setSending(true);
+    setBackup(`mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${values.message}\n\n${values.name}\n${values.email}`)}`);
+    setStatus("sending");
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: KEY, subject, ...values, botcheck: read("botcheck") }),
+        body: JSON.stringify({ access_key: KEY, subject, from_name: values.name, ...values, botcheck: read("botcheck") }),
+        signal: AbortSignal.timeout(20000),
       });
       const result = (await response.json()) as { success?: boolean };
       if (!response.ok || !result.success) throw new Error();
       form.reset();
-      notify("Message sent");
+      setStatus("sent");
     } catch {
-      notify("Message not sent. Try again, or copy the email address.");
-    } finally {
-      setSending(false);
+      setStatus("failed");
     }
   };
 
@@ -112,6 +111,19 @@ export function Contact() {
           <button type="submit" disabled={sending} className="btn btn-primary w-full disabled:opacity-60">
             {sending ? "Sending…" : "Send message"}
           </button>
+          <div role="status" className="text-sm leading-relaxed">
+            {status === "sent" && (
+              <p className="flex items-start gap-2 text-emerald-400">
+                <Check size={17} aria-hidden="true" className="mt-0.5 shrink-0" /> Message sent. I&apos;ll reply to the email address you gave.
+              </p>
+            )}
+            {status === "failed" && (
+              <p className="text-rose-400">
+                Message not sent. Your text is still here, so you can try again or{" "}
+                <a href={backup} className="font-medium underline underline-offset-2">send it from your email app</a>.
+              </p>
+            )}
+          </div>
         </form>
       </div>
     </section>

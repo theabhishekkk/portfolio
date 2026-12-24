@@ -84,6 +84,8 @@ export const profile = {
   roles: ["Software Development Engineer (SDE)", "AI/ML Backend Engineer", "Data Analyst"],
   preferredLocations: ["Bengaluru", "Noida", "Delhi", "Pune"],
   email: "abhirajabhishekranjan@gmail.com",
+  /** Web3Forms key. It is public by design: it can only deliver contact form messages to the inbox it was made for. */
+  contactKey: "1e62d2df-9a6c-418d-9e29-085c87045e90",
   githubUser: "theabhishekkk",
   links: {
     github: "https://github.com/theabhishekkk",
