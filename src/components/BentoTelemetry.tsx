@@ -3,12 +3,13 @@ import { CertificateButton } from "@/components/Certificates";
 import { ActivityMap, TopicBars } from "@/components/Activity";
 import { CountUp } from "@/components/motion";
 import { GitHubIcon, Reveal, SpotlightCard } from "@/components/ui";
-import { achievements, codingStats, problemsSolved, profile, research } from "@/data/portfolio";
+import { achievements, codingPlatforms, profile, research } from "@/data/portfolio";
+import type { CodingStats } from "@/lib/coding";
 import type { Contributions, GitHubStats } from "@/lib/github";
 
 const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
-export function BentoTelemetry({ github, contributions }: { github: GitHubStats; contributions: Contributions | null }) {
+export function BentoTelemetry({ github, contributions, coding }: { github: GitHubStats; contributions: Contributions | null; coding: CodingStats }) {
   const win = achievements[0]!;
   const total = github.languages.reduce((sum, language) => sum + language.repos, 0) || 1;
 
@@ -30,12 +31,12 @@ export function BentoTelemetry({ github, contributions }: { github: GitHubStats;
         <SpotlightCard className="md:col-span-2">
           <a href={profile.links.codolio} target="_blank" rel="noreferrer" className="flex h-full flex-col justify-between gap-4 rounded-[inherit] p-6">
             <span className="flex items-start justify-between">
-              <span className="font-mono text-5xl font-medium tracking-tight"><CountUp value={problemsSolved.count} />+</span>
+              <span className="font-mono text-5xl font-medium tracking-tight"><CountUp value={coding.solved} />+</span>
               <ArrowUpRight size={18} aria-hidden="true" className="text-muted" />
             </span>
             <span>
               <span className="block font-medium">DSA & SQL problems solved</span>
-              <span className="mt-1 block text-sm text-muted">{problemsSolved.platforms.join(", ")}</span>
+              <span className="mt-1 block text-sm text-muted">{codingPlatforms.join(", ")}</span>
             </span>
           </a>
         </SpotlightCard>
@@ -113,13 +114,13 @@ export function BentoTelemetry({ github, contributions }: { github: GitHubStats;
 
         <SpotlightCard className={`p-6 ${contributions ? "md:col-span-2" : "md:col-span-6"}`}>
           <h3 className="text-lg font-semibold">Practice by topic</h3>
-          <TopicBars />
+          <TopicBars stats={coding} />
           <p className="mt-3 font-mono text-xs text-muted">
-            Last synced from{" "}
+            {coding.source === "live" ? "Synced hourly from" : "Saved copy from"}{" "}
             <a href={profile.links.codolio} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-accent">
               Codolio
-            </a>{" "}
-            on <time dateTime={codingStats.syncedOn}>{day.format(new Date(codingStats.syncedOn))}</time>
+            </a>
+            . <span className="whitespace-nowrap">Last update <time dateTime={coding.syncedAt}>{day.format(new Date(coding.syncedAt))}</time></span>
           </p>
         </SpotlightCard>
 

@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { codingStats } from "@/data/portfolio";
+import type { CodingStats } from "@/lib/coding";
 
 const SHADES = ["var(--raised)", "#0e4f5c", "#13808f", "#1bb0c6", "#67e8f9"];
 
@@ -28,12 +28,12 @@ export function ActivityMap({ levels }: { levels: number[] }) {
   );
 }
 
-export function TopicBars() {
-  const most = codingStats.topics[0]?.solved ?? 1;
+export function TopicBars({ stats }: { stats: CodingStats }) {
+  const most = stats.topics[0]?.solved ?? 1;
   return (
     <>
       <ul className="mt-4 space-y-2.5">
-        {codingStats.topics.map((topic, index) => (
+        {stats.topics.map((topic, index) => (
           <li key={topic.name} className="text-sm">
             <span className="flex justify-between">
               {topic.name} <span className="font-mono text-xs text-muted">{topic.solved}</span>
@@ -52,7 +52,7 @@ export function TopicBars() {
         ))}
       </ul>
       <p className="mt-4 text-sm text-muted">
-        {codingStats.activeDays} active days, longest streak {codingStats.longestStreak} days
+        {stats.activeDays} active days, longest streak {stats.longestStreak} days
       </p>
     </>
   );

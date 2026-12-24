@@ -8,6 +8,7 @@ import { ArchitectureFlow } from "@/components/ArchitectureFlow";
 import { ProjectScene } from "@/components/ProjectScene";
 import { GitHubIcon } from "@/components/ui";
 import { projects, type Project } from "@/data/portfolio";
+import { useRepo } from "@/lib/useRepo";
 import { useModal } from "@/lib/useModal";
 
 export function ProjectDrawer() {
@@ -17,6 +18,7 @@ export function ProjectDrawer() {
 }
 
 function Panel({ project, onClose }: { project: Project; onClose: () => void }) {
+  const live = useRepo(project.github)?.live ?? project.live;
   const ref = useModal<HTMLDivElement>(onClose);
   return (
     <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="project-title" className="fixed inset-0 z-[60] flex justify-end">
@@ -84,10 +86,10 @@ function Panel({ project, onClose }: { project: Project; onClose: () => void }) 
           </section>
         </div>
 
-        {(project.github || project.live) && (
+        {(project.github || live) && (
           <footer className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-4 sm:px-7">
-            {project.live && (
-              <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">
+            {live && (
+              <a href={live} target="_blank" rel="noreferrer" className="btn btn-primary">
                 <ExternalLink size={16} aria-hidden="true" /> Live demo
               </a>
             )}

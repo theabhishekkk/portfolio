@@ -64,6 +64,18 @@ All optional. Copy `.env.example` to `.env.local`, or add them in Vercel.
 
 Every later push to `main` updates the site.
 
+## What syncs by itself
+
+The site refreshes these about once an hour. If a source is down, it shows the saved copy with its date.
+
+| Source | What it updates |
+|---|---|
+| Codolio | Problems solved, topics, active days, longest streak |
+| GitHub | Repo, star and follower counts, languages, the contribution map, each project's last update and live link |
+| New GitHub repos | Listed under **More on GitHub** when they have a description |
+
+Everything else, such as project write-ups, experience and certificates, is in `src/data/portfolio.ts`. The resume button opens the Google Doc, so it always shows the latest version.
+
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The photos, videos, certificates and personal text are not. Please replace them with your own if you reuse the site.

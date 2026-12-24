@@ -3,10 +3,12 @@
 import { MotionConfig } from "framer-motion";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
+import type { Synced } from "@/lib/synced";
 
 export type Overlay = "palette" | "terminal" | null;
 
 interface AppState {
+  synced: Synced;
   skill: string | null;
   setSkill: (skill: string | null) => void;
   project: string | null;
@@ -29,7 +31,7 @@ export function useApp(): AppState {
   return value;
 }
 
-export function AppProvider({ children }: { children: React.ReactNode }) {
+export function AppProvider({ synced, children }: { synced: Synced; children: React.ReactNode }) {
   const [skill, setSkill] = useState<string | null>(null);
   const [project, setProject] = useState<string | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -64,8 +66,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ skill, setSkill, project, setProject, overlay, setOverlay, paused, setPaused, toast, notify, copyEmail }),
-    [skill, project, overlay, paused, toast, notify, copyEmail],
+    () => ({ synced, skill, setSkill, project, setProject, overlay, setOverlay, paused, setPaused, toast, notify, copyEmail }),
+    [synced, skill, project, overlay, paused, toast, notify, copyEmail],
   );
 
   return (

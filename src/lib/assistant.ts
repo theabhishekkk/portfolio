@@ -1,4 +1,4 @@
-import { achievements, education, experience, problemsSolved, profile, projects, research, skillGroups } from "@/data/portfolio";
+import { achievements, codingPlatforms, education, experience, profile, projects, research, skillGroups } from "@/data/portfolio";
 
 /* Local question matcher: scores each topic by its keywords and returns the best answer. No network. */
 
@@ -16,6 +16,9 @@ export const presetQuestions = [
   "Availability & target locations",
   "Tech stack summary",
 ];
+
+/** Swapped for the live count when a question is answered. */
+const SOLVED = "{solved}";
 
 const topics: Topic[] = [
   {
@@ -53,7 +56,7 @@ const topics: Topic[] = [
   },
   {
     keywords: ["dsa", "leetcode", "problems", "competitive", "codolio", "algorithms", "coding"],
-    answer: `${problemsSolved.count}+ DSA and SQL problems solved across ${list(problemsSolved.platforms)}. The Codolio profile has the breakdown.`,
+    answer: `${SOLVED}+ DSA and SQL problems solved across ${list(codingPlatforms)}. The Codolio profile has the breakdown.`,
   },
   {
     keywords: ["project", "projects", "built", "portfolio", "best"],
@@ -73,7 +76,7 @@ const topics: Topic[] = [
 
 const FALLBACK = `I don't have an answer for that. I can cover projects, skills, experience, education and availability. For anything else, email ${profile.email}.`;
 
-export function answerLocally(question: string): string {
+export function answerLocally(question: string, solved: number): string {
   const words = new Set(question.toLowerCase().split(/[^a-z0-9-]+/));
   const projectNames = new Set(projects.map((project) => project.slug));
   let best = { score: 0, answer: FALLBACK };
@@ -83,11 +86,11 @@ export function answerLocally(question: string): string {
     const score = topic.keywords.filter((keyword) => words.has(keyword)).length * weight;
     if (score > best.score) best = { score, answer: topic.answer };
   }
-  return best.answer;
+  return best.answer.replace(SOLVED, String(solved));
 }
 
 /** Uses your own LLM endpoint when one is configured, and the local matcher otherwise. */
-export async function ask(question: string): Promise<string> {
+export async function ask(question: string, solved: number): Promise<string> {
   const endpoint = process.env.NEXT_PUBLIC_ASSISTANT_ENDPOINT;
   if (endpoint) {
     try {
@@ -103,5 +106,5 @@ export async function ask(question: string): Promise<string> {
       // Fall through to the local answer.
     }
   }
-  return answerLocally(question);
+  return answerLocally(question, solved);
 }

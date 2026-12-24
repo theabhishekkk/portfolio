@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageSquareText, SendHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useApp } from "@/components/AppProvider";
 import { ask, presetQuestions } from "@/lib/assistant";
 
 interface Message {
@@ -11,6 +12,7 @@ interface Message {
 }
 
 export function RecruiterAssistant() {
+  const { synced } = useApp();
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -38,7 +40,7 @@ export function RecruiterAssistant() {
     setQuestion("");
     setBusy(true);
     setMessages((current) => [...current, { from: "visitor", text: clean }]);
-    const answer = await ask(clean);
+    const answer = await ask(clean, synced.solved);
     setMessages((current) => [...current, { from: "assistant", text: answer }]);
     setBusy(false);
   };

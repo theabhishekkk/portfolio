@@ -4,6 +4,7 @@ import { AppProvider } from "@/components/AppProvider";
 import { Shell } from "@/components/Shell";
 import { profile } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
+import { getSynced } from "@/lib/synced";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -23,11 +24,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#050507" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}>
       <body>
-        <AppProvider>
+        <AppProvider synced={await getSynced()}>
           <Shell>{children}</Shell>
         </AppProvider>
       </body>

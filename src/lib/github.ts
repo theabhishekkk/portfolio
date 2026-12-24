@@ -7,6 +7,8 @@ export interface GitHubRepo {
   language: string | null;
   stars: number;
   pushedAt: string;
+  /** The live site set on the repo, if it has a safe https address. */
+  homepage?: string;
 }
 
 export interface GitHubStats {
@@ -17,6 +19,8 @@ export interface GitHubStats {
   stars: number;
   languages: { name: string; repos: number }[];
   latest: GitHubRepo[];
+  /** Every public repo of ours, newest push first. Empty for the saved copy. */
+  repos: GitHubRepo[];
 }
 
 /** Used when GitHub is unreachable or rate-limited. */
@@ -36,6 +40,7 @@ const SNAPSHOT: GitHubStats = {
     { name: "SENTINAL-AI-HACKATHON-PROJECT", url: "https://github.com/theabhishekkk/SENTINAL-AI-HACKATHON-PROJECT", description: null, language: "Python", stars: 1, pushedAt: "2026-12-24T06:25:59Z" },
     { name: "sih-anomaly-detection", url: "https://github.com/theabhishekkk/sih-anomaly-detection", description: null, language: "Python", stars: 2, pushedAt: "2026-12-24T14:43:14Z" },
   ],
+  repos: [],
 };
 
 interface ApiRepo {
@@ -45,6 +50,7 @@ interface ApiRepo {
   language: string | null;
   stargazers_count: number;
   pushed_at: string;
+  homepage: string | null;
   fork: boolean;
 }
 
@@ -70,6 +76,18 @@ export async function getGitHubStats(): Promise<GitHubStats> {
     const counts = new Map<string, number>();
     for (const { language } of own) if (language) counts.set(language, (counts.get(language) ?? 0) + 1);
 
+    const visible = own
+      .filter((repo) => ![profile.githubUser, "portfolio"].includes(repo.name))
+      .map((repo) => ({
+        name: repo.name,
+        url: repo.html_url,
+        description: repo.description,
+        language: repo.language,
+        stars: repo.stargazers_count,
+        pushedAt: repo.pushed_at,
+        homepage: repo.homepage?.startsWith("https://") ? repo.homepage : undefined,
+      }));
+
     return {
       source: "live",
       fetchedAt: new Date().toISOString(),
@@ -77,17 +95,8 @@ export async function getGitHubStats(): Promise<GitHubStats> {
       followers: user.followers,
       stars: own.reduce((sum, repo) => sum + repo.stargazers_count, 0),
       languages: [...counts].map(([name, count]) => ({ name, repos: count })).sort((a, b) => b.repos - a.repos).slice(0, 4),
-      latest: own
-        .filter((repo) => ![profile.githubUser, "portfolio"].includes(repo.name))
-        .slice(0, 3)
-        .map((repo) => ({
-          name: repo.name,
-          url: repo.html_url,
-          description: repo.description,
-          language: repo.language,
-          stars: repo.stargazers_count,
-          pushedAt: repo.pushed_at,
-        })),
+      latest: visible.slice(0, 3),
+      repos: visible,
     };
   } catch {
     return SNAPSHOT;

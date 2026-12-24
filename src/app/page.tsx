@@ -15,6 +15,7 @@ import { Projects } from "@/components/Projects";
 import { SkillMatrix } from "@/components/SkillMatrix";
 import { workPhotos } from "@/data/personal";
 import { profile } from "@/data/portfolio";
+import { getCodingStats } from "@/lib/coding";
 import { getContributions, getGitHubStats } from "@/lib/github";
 import { siteUrl } from "@/lib/site";
 
@@ -36,13 +37,13 @@ const person = {
 };
 
 export default async function ProfessionalPage() {
-  const [github, contributions] = await Promise.all([getGitHubStats(), getContributions()]);
+  const [github, contributions, coding] = await Promise.all([getGitHubStats(), getContributions(), getCodingStats()]);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <Hero />
       <ScrollBand rows={BAND} />
-      <BentoTelemetry github={github} contributions={contributions} />
+      <BentoTelemetry github={github} contributions={contributions} coding={coding} />
       <JudgeDemo />
       <SkillMatrix />
       <Projects />

@@ -101,22 +101,24 @@ export const research = {
   summary: "Designing scalable sandboxed execution and automated benchmarking pipelines for Code LLMs.",
 };
 
-/** Copied by hand from the Codolio profile. Change syncedOn whenever you update these numbers: the site shows it. */
-export const codingStats = {
-  syncedOn: "2026-12-24",
-  activeDays: 63,
+/** Shown only when Codolio can't be reached. The live numbers come from lib/coding.ts. */
+export const codingSnapshot = {
+  user: "the.abhishekranjan",
+  syncedAt: "2026-12-24T11:06:00Z",
+  solved: 154,
+  activeDays: 65,
   longestStreak: 8,
   topics: [
     { name: "Arrays", solved: 49 },
     { name: "Algorithms", solved: 24 },
     { name: "Sorting", solved: 22 },
-    { name: "Database", solved: 17 },
+    { name: "Database", solved: 20 },
     { name: "Hash maps and sets", solved: 12 },
     { name: "Two pointers", solved: 11 },
   ],
 };
 
-export const problemsSolved = { count: 150, platforms: ["LeetCode", "GeeksforGeeks", "HackerRank", "DataLemur"] };
+export const codingPlatforms = ["LeetCode", "GeeksforGeeks", "HackerRank", "DataLemur"];
 
 export const projects: Project[] = [
   {
