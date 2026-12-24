@@ -6,9 +6,14 @@ import amityPortrait from "@/assets/photos/amity-portrait.webp";
 import batch from "@/assets/photos/batch.webp";
 import bloodDonation from "@/assets/photos/blood-donation.webp";
 import cap from "@/assets/photos/cap.webp";
+import cookingDosa from "@/assets/photos/cooking-dosa.webp";
+import cookingLittiPoster from "@/assets/photos/cooking-litti-poster.webp";
+import cookingPans from "@/assets/photos/cooking-pans.webp";
 import delhiPolice from "@/assets/photos/delhi-police.webp";
 import drummers from "@/assets/photos/drummers.webp";
 import graduation from "@/assets/photos/graduation.webp";
+import hackathonBadge from "@/assets/photos/hackathon-badge.webp";
+import hackathonFloor from "@/assets/photos/hackathon-floor.webp";
 import hackathonTeam from "@/assets/photos/hackathon-team.webp";
 import hillRailing from "@/assets/photos/hill-railing.webp";
 import hillTown from "@/assets/photos/hill-town.webp";
@@ -52,6 +57,8 @@ export interface Chapter {
 
 /** Shown on the professional page. */
 export const workPhotos: Photo[] = [
+  { src: hackathonFloor, alt: "Abhishek and teammates working at laptops in a busy hackathon hall", caption: "Building at the Surakshit Bharat Innovation Challenge, December 2026" },
+  { src: hackathonBadge, alt: "Participant badge for the Surakshit Bharat Innovation Challenge on an Amity University notebook, beside the event schedule", caption: "Badge, schedule, 36 hours to go" },
   { src: hackathonTeam, alt: "Abhishek with five hackathon teammates in formal wear outside a campus building", caption: "Hackathon team" },
   { src: graduation, alt: "Abhishek in a graduation cap and gown receiving a certificate at Acharya", caption: "BCA graduation, Acharya" },
   { src: suit, alt: "Abhishek in a dark suit on a tree-lined campus path", caption: "On campus" },
@@ -121,6 +128,16 @@ export const chapters: Chapter[] = [
       { src: delhiPolice, alt: "Abhishek beside a large Dil Ki Police sign", caption: "At a Delhi Police event" },
       { src: porsche, alt: "Abhishek at night with a hand on a silver and black Porsche", caption: "After dark, with a Porsche" },
       { src: cap, alt: "Abhishek in a black cap and T-shirt looking sideways", caption: "Off duty" },
+    ],
+  },
+  {
+    id: "kitchen",
+    title: "In the kitchen",
+    intro: "Another place where timing and order matter.",
+    photos: [
+      { src: cookingDosa, alt: "A dosa on the pan beside a steamer of idlis, bowls of batter and a tray of chutneys", caption: "Dosa on the pan, idli in the steamer" },
+      { src: cookingLittiPoster, alt: "Stuffed dough balls browning in a pan next to a plate with mash, onion and lemon", caption: "Litti chokha", video: "/video/cooking.mp4" },
+      { src: cookingPans, alt: "A thick red gravy being stirred, with a second pan frying behind it", caption: "Two pans at once" },
     ],
   },
 ];

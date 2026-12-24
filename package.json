@@ -2,6 +2,8 @@
   "name": "abhishek-ranjan-portfolio",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": "Abhishek Ranjan",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

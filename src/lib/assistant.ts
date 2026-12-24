@@ -63,8 +63,8 @@ const topics: Topic[] = [
     answer: projects.map((project) => `${project.name}: ${project.tagline}`).join("\n"),
   },
   {
-    keywords: ["hobby", "hobbies", "personal", "life", "outside", "fun", "travel", "volunteer", "volunteering"],
-    answer: "Outside work: travel in the hills, volunteering with YSS Foundation, blood donation MTC training, fitness and gaming. Switch to Personal at the top of the page for the photos.",
+    keywords: ["hobby", "hobbies", "personal", "life", "outside", "fun", "travel", "cooking", "cook", "food", "volunteer", "volunteering"],
+    answer: "Outside work: travel in the hills, volunteering with YSS Foundation, blood donation, MTC training, cooking, fitness and gaming. Switch to Personal at the top of the page for the photos.",
   },
   ...projects.map((project) => ({
     keywords: [project.slug, ...project.name.toLowerCase().split(/[^a-z]+/).filter((word) => word.length > 3 && word !== "intelligence")],

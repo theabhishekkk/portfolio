@@ -5,10 +5,25 @@
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+[![Licence: MIT](https://img.shields.io/badge/Licence-MIT-22D3EE)](LICENSE)
 
 ![Home page of the portfolio](docs/preview.png)
 
-A Next.js 15 site with two sides: **Professional** (`/`) and **Personal** (`/personal`).
+The portfolio of Abhishek Ranjan, software engineer and AI systems builder. It has two sides:
+
+- **Professional** (`/`): projects, skills, experience, certificates and contact.
+- **Personal** (`/personal`): travel, volunteering, training, campus life and cooking, in photos and short clips.
+
+## What's inside
+
+- **Animated projects:** each main project has its own looping illustration and an architecture diagram that plays step by step.
+- **Live numbers:** GitHub activity and coding practice [refresh by themselves](#what-syncs-by-itself).
+- **Try to break the judge:** a small demo of how CodeJudge returns its verdicts.
+- **Command palette:** press Ctrl+K (Cmd+K on a Mac) to jump anywhere, or open the terminal.
+- **Ask:** an assistant that answers common recruiter questions without sending them anywhere, unless you connect your own LLM.
+- **For everyone:** works on phones and by keyboard, respects reduced-motion settings and has a pause button for animations.
+
+Built with Next.js 15, React 19, TypeScript, Tailwind CSS 4 and Framer Motion.
 
 ## Run it
 
@@ -29,6 +44,7 @@ Open http://localhost:3000. Before publishing a change, run `npm run lint` and `
 | Assistant answers | `src/lib/assistant.ts` |
 
 - **Add a photo:** save it in `src/assets/photos`, import it in `personal.ts` and add a line to a chapter. Remove location data from phone photos first.
+- **Add a video:** save a short MP4 in `public/video`, then give the photo line a `video` path. The photo is its cover.
 - **Add a certificate image:** save it as `public/certificates/<name>.webp` and set `image: "<name>"`.
 
 `Photos/`, `INTERNSHIPS/`, `Certificate Courses/` and the resume PDF are ignored by Git on purpose. They hold enrolment numbers, a phone number and GPS data. The site uses cleaned copies.
