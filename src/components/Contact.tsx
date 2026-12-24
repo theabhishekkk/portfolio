@@ -7,6 +7,7 @@ import { SectionTitle } from "@/components/motion";
 import { profile } from "@/data/portfolio";
 
 const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || profile.contactKey;
+const ENDPOINT = "https://api.web3forms.com/submit";
 
 type Field = "name" | "email" | "message";
 
@@ -42,7 +43,7 @@ export function Contact() {
     setBackup(`mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${values.message}\n\n${values.name}\n${values.email}`)}`);
     setStatus("sending");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ access_key: KEY, subject, from_name: values.name, ...values, botcheck: read("botcheck") }),
@@ -103,7 +104,10 @@ export function Contact() {
             ))}
           </ul>
         </div>
-        <form noValidate onSubmit={submit} className="card space-y-5 p-6 sm:p-7">
+        {/* The action, method and hidden fields let the form send even if the page's scripts don't load. */}
+        <form noValidate action={ENDPOINT} method="POST" onSubmit={submit} className="card space-y-5 p-6 sm:p-7">
+          <input type="hidden" name="access_key" value={KEY} />
+          <input type="hidden" name="subject" value="Portfolio message" />
           {field("name", "Name", { autoComplete: "name" })}
           {field("email", "Email", { type: "email", autoComplete: "email" })}
           {field("message", "Message", {})}
